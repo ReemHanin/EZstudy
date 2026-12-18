@@ -1,0 +1,510 @@
+/* מזג האוויר בבת ים — עיצוב בהשראת אפליקציית מזג האוויר של Apple */
+
+@property --bg-top {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #2d6cdf;
+}
+
+@property --bg-bottom {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #7fbcf0;
+}
+
+:root {
+  --fg: #ffffff;
+  --fg-soft: rgba(255, 255, 255, 0.78);
+  --glass: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.24);
+  --track: rgba(255, 255, 255, 0.22);
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.14);
+  --radius: 24px;
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    "Heebo", "Arial Hebrew", "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+body[data-theme="dark"] {
+  --fg: #0e2236;
+  --fg-soft: rgba(14, 34, 54, 0.74);
+  --glass: rgba(255, 255, 255, 0.36);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --track: rgba(14, 34, 54, 0.14);
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #2d6cdf;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--fg);
+  overflow-x: hidden;
+  transition: color 0.8s ease;
+}
+
+/* ---------- רקע דינמי ---------- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  transition: --bg-top 1.4s ease, --bg-bottom 1.4s ease;
+}
+
+/* ---------- מבנה ---------- */
+.app {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 28px);
+  transition: opacity 0.3s ease;
+}
+
+.app.is-loading .card {
+  opacity: 0.7;
+}
+
+.card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  padding: 16px 18px;
+  animation: fadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: background 0.8s ease, opacity 0.3s ease;
+}
+
+.hourly { animation-delay: 0.08s; }
+.daily { animation-delay: 0.16s; }
+.grid { animation-delay: 0.24s; }
+
+/* ---------- כותרת ראשית ---------- */
+.hero {
+  text-align: center;
+  padding: 6px 8px 8px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.updated {
+  font-size: 13px;
+  color: var(--fg-soft);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon-btn:hover { background: var(--glass); transform: scale(1.06); }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn:disabled { cursor: progress; opacity: 0.8; }
+
+.icon-btn.spin svg {
+  animation: spin 0.8s linear infinite;
+}
+
+.city {
+  margin: 6px 0 0;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.country {
+  margin: 0;
+  font-size: 16px;
+  color: var(--fg-soft);
+}
+
+.big-icon {
+  font-size: 68px;
+  line-height: 1.1;
+  margin-top: 10px;
+  animation: float 6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+}
+
+.temp {
+  margin: 0;
+  font-size: clamp(96px, 28vw, 152px);
+  font-weight: 200;
+  letter-spacing: -5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  display: inline-block;
+  transition: opacity 0.4s ease;
+}
+
+.condition {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.hilo {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: var(--fg-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- באנר הודעות ---------- */
+.banner {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: rgba(255, 214, 102, 0.28);
+  border: 1px solid rgba(255, 214, 102, 0.55);
+  animation: fadeUp 0.5s ease both;
+}
+
+.banner.error {
+  background: rgba(255, 90, 90, 0.26);
+  border-color: rgba(255, 90, 90, 0.55);
+}
+
+.banner[hidden] { display: none; }
+
+/* ---------- תחזית שעתית ---------- */
+h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg-soft);
+  letter-spacing: 0.2px;
+}
+
+.chart-wrap {
+  margin: 0 -6px 10px;
+}
+
+.chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--fg);
+}
+
+.chart-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: draw 1.4s ease forwards 0.2s;
+}
+
+.chart-area {
+  fill: url(#areaFill);
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 0.6s;
+}
+
+.chart-dot {
+  fill: var(--fg);
+}
+
+.chart-temp {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-time {
+  font-size: 11px;
+  fill: var(--fg-soft);
+}
+
+.hours {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin: 0 -18px;
+  padding: 4px 18px 6px;
+}
+
+.hours::-webkit-scrollbar { display: none; }
+
+.hour {
+  flex: 0 0 auto;
+  width: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  border-radius: 18px;
+  scroll-snap-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.hour.now {
+  background: var(--glass-border);
+  font-weight: 600;
+}
+
+.hour-time {
+  font-size: 13px;
+  color: var(--fg-soft);
+  white-space: nowrap;
+}
+
+.hour-icon {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.hour-temp {
+  font-size: 17px;
+  font-weight: 600;
+  direction: ltr;
+}
+
+.hour-rain {
+  font-size: 11px;
+  height: 14px;
+  color: var(--fg-soft);
+}
+
+/* ---------- תחזית יומית ---------- */
+.daily-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.day-row {
+  display: grid;
+  grid-template-columns: 54px 28px 40px 34px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 0;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-row + .day-row {
+  border-top: 1px solid var(--glass-border);
+}
+
+.day-name {
+  font-weight: 500;
+}
+
+.day-icon {
+  font-size: 22px;
+  line-height: 1;
+  text-align: center;
+}
+
+.day-rain {
+  font-size: 12px;
+  color: var(--fg-soft);
+  text-align: center;
+  direction: ltr;
+}
+
+.day-min,
+.day-max {
+  direction: ltr;
+  text-align: center;
+}
+
+.day-min {
+  color: var(--fg-soft);
+}
+
+.day-max {
+  font-weight: 600;
+}
+
+.range {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track);
+  min-width: 40px;
+}
+
+.range-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: var(--start, 0%);
+  width: var(--w, 100%);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #7fd6ff, #ffd166 70%, #ff8a5b);
+  transition: inset-inline-start 0.8s ease, width 0.8s ease;
+}
+
+/* ---------- כרטיסי פרטים ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  min-height: 124px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+}
+
+.tile .label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-soft);
+}
+
+.tile .value {
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  text-align: start;
+}
+
+.tile .sub {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--fg-soft);
+  line-height: 1.4;
+}
+
+.meter {
+  height: 6px;
+  margin-top: auto;
+  border-radius: 3px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  width: var(--v, 0%);
+  border-radius: 3px;
+  background: var(--fg);
+  transition: width 0.8s ease;
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 15px;
+  transform: rotate(var(--deg, 0deg));
+  transition: transform 0.8s ease;
+}
+
+/* ---------- כותרת תחתונה ---------- */
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--fg-soft);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ios-hint {
+  margin-top: 6px !important;
+}
+
+.ios-hint[hidden] { display: none; }
+
+/* ---------- אנימציות ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .city { font-size: 30px; }
+  .day-row { grid-template-columns: 48px 26px 36px 30px 1fr 30px; gap: 6px; }
+  .hour { width: 54px; }
+}

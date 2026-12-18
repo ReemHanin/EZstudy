@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>מזג האוויר בבת ים</title>
+  <meta name="description" content="מזג אוויר עדכני בבת ים, ישראל. נתונים בזמן אמת מ-Open-Meteo, מתעדכנים אוטומטית כל 5 דקות.">
+  <meta name="theme-color" content="#2d6cdf">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="מזג אוויר בת ים">
+  <meta property="og:title" content="מזג האוויר בבת ים">
+  <meta property="og:description" content="מזג אוויר עדכני בבת ים, ישראל">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <header class="hero">
+      <div class="topbar">
+        <span class="updated" id="updated">טוען נתונים…</span>
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="רענון ידני של הנתונים" title="רענון">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </button>
+      </div>
+
+      <h1 class="city">בת ים</h1>
+      <p class="country">ישראל</p>
+
+      <div class="big-icon" id="bigIcon" aria-hidden="true">⛅</div>
+      <p class="temp" id="temp" aria-live="polite">--°</p>
+      <p class="condition" id="condition">—</p>
+      <p class="hilo" id="hilo">מקסימום: --° · מינימום: --°</p>
+    </header>
+
+    <div class="banner" id="banner" role="status" hidden></div>
+
+    <section class="card hourly" aria-labelledby="h-hourly">
+      <h2 id="h-hourly">תחזית ל-24 השעות הקרובות</h2>
+      <div class="chart-wrap" dir="ltr">
+        <svg id="chart" role="img" aria-label="גרף טמפרטורות ל-24 השעות הקרובות"></svg>
+      </div>
+      <div class="hours" id="hours"></div>
+    </section>
+
+    <section class="card daily" aria-labelledby="h-daily">
+      <h2 id="h-daily">תחזית ל-7 ימים</h2>
+      <ul class="daily-list" id="daily"></ul>
+    </section>
+
+    <section class="grid" aria-label="פרטים נוספים">
+      <article class="card tile">
+        <div class="label">טמפרטורה מורגשת</div>
+        <div class="value" id="feels">--°</div>
+        <div class="sub" id="feelsSub">—</div>
+      </article>
+
+      <article class="card tile">
+        <div class="label">לחות</div>
+        <div class="value" id="humidity">--%</div>
+        <div class="meter" aria-hidden="true"><span id="humidityBar" style="--v:0%"></span></div>
+      </article>
+
+      <article class="card tile">
+        <div class="label">רוח</div>
+        <div class="value" id="wind">-- קמ״ש</div>
+        <div class="sub"><span class="arrow" id="windArrow" aria-hidden="true">↑</span> <span id="windDir">—</span></div>
+      </article>
+
+      <article class="card tile">
+        <div class="label">סיכוי לגשם</div>
+        <div class="value" id="rain">--%</div>
+        <div class="sub" id="rainSub">—</div>
+      </article>
+
+      <article class="card tile">
+        <div class="label">זריחה</div>
+        <div class="value" id="sunrise">--:--</div>
+        <div class="sub">שעון ישראל</div>
+      </article>
+
+      <article class="card tile">
+        <div class="label">שקיעה</div>
+        <div class="value" id="sunset">--:--</div>
+        <div class="sub">שעון ישראל</div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p id="fullUpdated">עדכון אחרון: —</p>
+      <p>נתונים: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · מתעדכן אוטומטית כל 5 דקות</p>
+      <p class="ios-hint" id="iosHint" hidden>להתקנה באייפון: לחצו על כפתור השיתוף ← „הוסף למסך הבית”</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
