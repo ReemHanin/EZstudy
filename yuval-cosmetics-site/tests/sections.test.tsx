@@ -7,12 +7,20 @@ import { Pricing } from "@/components/sections/Pricing";
 import { Services } from "@/components/sections/Services";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { buildLocalBusinessJsonLd } from "@/lib/jsonld";
+import { getNavItems } from "@/lib/nav";
+import { getVisibleSections } from "@/lib/sections";
+import type { SiteConfig } from "@/types/site";
+
+function withConfig(overrides: Partial<SiteConfig>): SiteConfig {
+  return { ...siteConfig, ...overrides } as SiteConfig;
+}
 
 describe("rendered sections", () => {
-  it("hero shows the business name and a booking call to action", () => {
+  it("hero shows the marketing headline and a disabled booking button without a real link", () => {
     const html = renderToStaticMarkup(<Hero />);
     expect(html).toContain(siteConfig.business.heroTitle);
-    expect(html).toContain(siteConfig.booking.primaryLabel);
+    expect(html).toContain("disabled");
+    expect(html).not.toContain("<a href=\"https://calmark");
   });
 
   it("services renders a card for each configured service", () => {
@@ -22,16 +30,20 @@ describe("rendered sections", () => {
     }
   });
 
-  it("pricing shows a placeholder instead of a price when none is entered", () => {
+  it("services shows no booking links without a real booking URL", () => {
+    const html = renderToStaticMarkup(<Services />);
+    expect(html).not.toContain("קביעת תור</a>");
+    expect(html).not.toContain("calmark");
+  });
+
+  it("pricing marks entries without a price as coming soon, never as a price", () => {
     const html = renderToStaticMarkup(<Pricing />);
     expect(html).toContain("ייעודכן בקרוב");
     expect(html).not.toMatch(/₪\d/);
   });
 
-  it("testimonials shows the empty-state message when no reviews are configured", () => {
-    const html = renderToStaticMarkup(<Testimonials />);
-    expect(html).toContain(siteConfig.testimonials.emptyMessage);
-    expect(html).not.toContain("<blockquote");
+  it("testimonials renders nothing when there are no real testimonials", () => {
+    expect(renderToStaticMarkup(<Testimonials />)).toBe("");
   });
 
   it("contact does not render a phone link while the phone number is empty", () => {
@@ -39,10 +51,31 @@ describe("rendered sections", () => {
     expect(html).not.toContain("tel:");
     expect(html).toContain(siteConfig.contact.city);
   });
+});
 
-  it("contact sections are reachable through the anchor used by the navigation", () => {
-    const html = renderToStaticMarkup(<Contact />);
-    expect(html).toContain('id="contact"');
+describe("section visibility", () => {
+  it("hides pricing, testimonials, WhatsApp and booking while their content is empty", () => {
+    const visible = getVisibleSections(siteConfig);
+    expect(visible.pricing).toBe(false);
+    expect(visible.testimonials).toBe(false);
+    expect(visible.whatsapp).toBe(false);
+    expect(visible.booking).toBe(false);
+    expect(visible.gallery).toBe(true);
+  });
+
+  it("shows pricing once at least one price is entered", () => {
+    const config = withConfig({
+      pricing: {
+        ...siteConfig.pricing,
+        categories: [{ id: "x", title: "x", items: [{ name: "לק ג׳ל", priceIls: 180 }] }],
+      },
+    });
+    expect(getVisibleSections(config).pricing).toBe(true);
+  });
+
+  it("navigation only lists visible sections, in page order", () => {
+    const labels = getNavItems(siteConfig).map((item) => item.href);
+    expect(labels).toEqual(["#services", "#about", "#gallery", "#contact"]);
   });
 });
 

@@ -1,6 +1,6 @@
 import type { SiteConfig } from "@/types/site";
 
-/** מזהה הסעיף ליצירת קשר — יעד ברירת המחדל לכפתורי תור כשאין קישור חיצוני. */
+/** מזהה הסעיף ליצירת קשר — משמש לניווט פנימי בלבד (לא ליעד של כפתור תור). */
 export const CONTACT_ANCHOR = "#contact";
 
 /** מחזיר מספר טלפון נקי (ספרות בלבד). */
@@ -22,16 +22,16 @@ export function buildTelUrl(phoneInternational: string): string | null {
   return phone ? `tel:+${phone}` : null;
 }
 
-/** יעד כפתור קביעת תור: קישור Calmark אם הוגדר, אחרת סעיף יצירת הקשר. */
-export function getBookingHref(config: SiteConfig): { href: string; external: boolean } {
+/**
+ * יעד כפתור קביעת התור. null = לא הוגדר קישור אמיתי, והכפתור יוצג כלא פעיל.
+ */
+export function getBookingHref(config: SiteConfig): { href: string; external: true } | null {
   const url = config.booking.calmarkUrl.trim();
-  if (url) return { href: url, external: true };
-  return { href: CONTACT_ANCHOR, external: false };
+  return url ? { href: url, external: true } : null;
 }
 
-/** יעד וואטסאפ: קישור וואטסאפ אם הוגדר מספר, אחרת סעיף יצירת הקשר. */
-export function getWhatsAppHref(config: SiteConfig): { href: string; external: boolean } {
+/** יעד וואטסאפ. null = לא הוגדר מספר, והכפתור הצף לא יוצג. */
+export function getWhatsAppHref(config: SiteConfig): { href: string; external: true } | null {
   const url = buildWhatsAppUrl(config.contact.whatsappInternational, config.whatsapp.defaultMessage);
-  if (url) return { href: url, external: true };
-  return { href: CONTACT_ANCHOR, external: false };
+  return url ? { href: url, external: true } : null;
 }

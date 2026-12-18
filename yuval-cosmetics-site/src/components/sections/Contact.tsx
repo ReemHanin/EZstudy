@@ -36,9 +36,9 @@ export function Contact() {
   const locationValue = contact.streetAddress ? `${contact.streetAddress}, ${contact.city}` : `${contact.city}, ישראל`;
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-ivory/60 py-24 sm:py-32">
-      <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col gap-10">
+    <section id="contact" aria-labelledby="contact-title" className="bg-blush/50 py-18 sm:py-24">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+        <div className="flex flex-col gap-8">
           <SectionHeading
             id="contact-title"
             eyebrow="יצירת קשר"
@@ -48,14 +48,14 @@ export function Contact() {
           />
 
           <Reveal>
-            <ButtonLink href={booking.href} external={booking.external}>
+            <ButtonLink href={booking?.href ?? null} external>
               {siteConfig.booking.primaryLabel}
             </ButtonLink>
           </Reveal>
 
           <Reveal>
             <dl className="grid gap-6">
-              <div className="flex flex-col gap-1 border-b border-gold/20 pb-5">
+              <div className="flex flex-col gap-1 border-b border-gold/25 pb-5">
                 <dt className="eyebrow">מיקום</dt>
                 <dd className="text-base text-ink">{locationValue}</dd>
                 {contact.mapsUrl && (
@@ -71,7 +71,7 @@ export function Contact() {
               </div>
 
               {rows.map((row) => (
-                <div key={row.label} className="flex flex-col gap-1 border-b border-gold/20 pb-5">
+                <div key={row.label} className="flex flex-col gap-1 border-b border-gold/25 pb-5">
                   <dt className="eyebrow">{row.label}</dt>
                   <dd>
                     {row.href ? (
@@ -92,8 +92,7 @@ export function Contact() {
           </Reveal>
         </div>
 
-        <Reveal className="relative flex min-h-80 flex-col justify-end overflow-hidden rounded-[2rem] border border-gold/25 bg-gradient-to-br from-blush via-cream to-sky p-8 shadow-soft sm:p-10">
-          <div aria-hidden="true" className="float-slow absolute -top-10 end-6 size-40 rounded-full bg-ivory/60 blur-2xl" />
+        <Reveal className="flex min-h-72 flex-col justify-end rounded-[1.5rem] bg-ivory p-8 sm:p-10">
           <p className="font-display text-3xl text-ink">{contact.city}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
             הסטודיו נמצא ב{contact.city}. לקבלת כתובת מדויקת ואישור הגעה, אנא פנו אלינו לפני הביקור.

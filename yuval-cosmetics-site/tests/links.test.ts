@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site.config";
-import { CONTACT_ANCHOR, buildTelUrl, buildWhatsAppUrl, digitsOnly, getBookingHref, getWhatsAppHref } from "@/lib/links";
+import { buildTelUrl, buildWhatsAppUrl, digitsOnly, getBookingHref, getWhatsAppHref } from "@/lib/links";
 import type { SiteConfig } from "@/types/site";
 
 function withConfig(overrides: Partial<SiteConfig>): SiteConfig {
@@ -41,8 +41,8 @@ describe("buildTelUrl", () => {
 });
 
 describe("getBookingHref", () => {
-  it("falls back to the contact section when no Calmark URL is set", () => {
-    expect(getBookingHref(siteConfig)).toEqual({ href: CONTACT_ANCHOR, external: false });
+  it("returns null (inactive button) when no Calmark URL is set", () => {
+    expect(getBookingHref(siteConfig)).toBeNull();
   });
 
   it("uses the Calmark URL as an external link when set", () => {
@@ -54,8 +54,8 @@ describe("getBookingHref", () => {
 });
 
 describe("getWhatsAppHref", () => {
-  it("falls back to the contact section when no WhatsApp number is set", () => {
-    expect(getWhatsAppHref(siteConfig)).toEqual({ href: CONTACT_ANCHOR, external: false });
+  it("returns null when no WhatsApp number is set", () => {
+    expect(getWhatsAppHref(siteConfig)).toBeNull();
   });
 
   it("uses wa.me when a number is set", () => {
@@ -63,7 +63,7 @@ describe("getWhatsAppHref", () => {
       contact: { ...siteConfig.contact, whatsappInternational: "972501234567" },
     });
     const target = getWhatsAppHref(config);
-    expect(target.external).toBe(true);
-    expect(target.href.startsWith("https://wa.me/972501234567?text=")).toBe(true);
+    expect(target?.external).toBe(true);
+    expect(target?.href.startsWith("https://wa.me/972501234567?text=")).toBe(true);
   });
 });

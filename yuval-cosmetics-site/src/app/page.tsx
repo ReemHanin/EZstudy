@@ -8,9 +8,16 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { siteConfig } from "@/config/site.config";
+import { getVisibleSections } from "@/lib/sections";
 
-/** עמוד הבית — מרכיב את הסעיפים לפי הסדר שנקבע בתכנון האתר. */
+/**
+ * עמוד הבית. סעיפים שאין בהם תוכן אמיתי (גלריה, מחירון, המלצות) אינם מוצגים כלל.
+ * הסדר נשמר לפי התכנון: פתיחה, אודות, שירותים, גלריה, מחירון, המלצות, יצירת קשר.
+ */
 export default function HomePage() {
+  const visible = getVisibleSections(siteConfig);
+
   return (
     <>
       <a
@@ -26,14 +33,14 @@ export default function HomePage() {
         <Hero />
         <About />
         <Services />
-        <Gallery />
-        <Pricing />
-        <Testimonials />
+        {visible.gallery && <Gallery />}
+        {visible.pricing && <Pricing />}
+        {visible.testimonials && <Testimonials />}
         <Contact />
       </main>
 
       <SiteFooter />
-      <WhatsAppFloat />
+      {visible.whatsapp && <WhatsAppFloat />}
     </>
   );
 }

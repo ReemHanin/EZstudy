@@ -18,10 +18,10 @@ export const siteConfig: SiteConfig = {
   business: {
     name: "Yuval Cosmetics",
     nameHebrew: "יובל קוסמטיקס",
-    tagline: "יופי שמתחיל ברוגע",
-    heroTitle: "Yuval Cosmetics",
+    tagline: "Yuval Cosmetics — יופי שמתחיל ברוגע",
+    heroTitle: "יופי שמתחיל ברוגע",
     heroSubtitle:
-      "טיפולי יופי וטיפוח בהקשבה אישית, בחומרים איכותיים ובאווירה שקטה ונעימה — כדי שתצאי עם הרגשה של עצמך, רק מוצלחת יותר.",
+      "טיפולי יופי וטיפוח בהקשבה אישית, בחומרים איכותיים ובאווירה שקטה ונעימה, כדי שתצאי עם הרגשה של עצמך, רק מוצלחת יותר.",
     description:
       "סטודיו לקוסמטיקה וטיפוח בחריש: לק ג'ל, מבנה אנטומי, בניית ציפורניים, טיפולי פנים ועיצוב גבות.",
     url: "https://www.example.com",
@@ -37,9 +37,9 @@ export const siteConfig: SiteConfig = {
     rose: "#D9A5AE",
     sky: "#E3EEF5",
     gold: "#C9A96E",
-    goldDeep: "#9C7A43",
+    goldDeep: "#7D5F2E",
     ink: "#3A2F33",
-    inkSoft: "#7A6B70",
+    inkSoft: "#5E5055",
   },
 
   contact: {
@@ -160,7 +160,6 @@ export const siteConfig: SiteConfig = {
   testimonials: {
     title: "מה אומרות הלקוחות",
     subtitle: "חוויות אמיתיות מלקוחות הסטודיו.",
-    emptyMessage: "המלצות הלקוחות ייתווספו כאן בקרוב.",
     items: [],
   },
 

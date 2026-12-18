@@ -19,11 +19,11 @@ export interface SiteColors {
   sky: string;
   /** זהב עדין — הדגשות בלבד */
   gold: string;
-  /** זהב כהה לטקסט על רקע בהיר */
+  /** זהב כהה לטקסט על רקע בהיר (מכוון ליחס ניגודיות AA) */
   goldDeep: string;
   /** טקסט ראשי */
   ink: string;
-  /** טקסט משני */
+  /** טקסט משני (מכוון ליחס ניגודיות AA) */
   inkSoft: string;
 }
 
@@ -114,6 +114,7 @@ export interface SiteConfig {
     name: string;
     nameHebrew: string;
     tagline: string;
+    /** כותרת ראשית בעברית — מסר שיווקי, לא שם העסק (שם העסק מופיע בלוגו) */
     heroTitle: string;
     heroSubtitle: string;
     description: string;
@@ -146,7 +147,6 @@ export interface SiteConfig {
   testimonials: {
     title: string;
     subtitle: string;
-    emptyMessage: string;
     items: Testimonial[];
   };
   whatsapp: {

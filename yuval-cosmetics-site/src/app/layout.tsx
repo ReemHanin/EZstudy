@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/heebo/wght.css";
+import "@fontsource-variable/assistant/wght.css";
 import "@fontsource/frank-ruhl-libre/400.css";
 import "@fontsource/frank-ruhl-libre/500.css";
-import "@fontsource/frank-ruhl-libre/700.css";
 import "./globals.css";
 import { siteConfig } from "@/config/site.config";
 import { buildLocalBusinessJsonLd } from "@/lib/jsonld";

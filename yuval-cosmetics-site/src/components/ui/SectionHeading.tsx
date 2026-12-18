@@ -13,10 +13,10 @@ interface SectionHeadingProps {
 export function SectionHeading({ eyebrow, title, subtitle, align = "center", id }: SectionHeadingProps) {
   const alignment = align === "center" ? "items-center text-center" : "items-start text-start";
   return (
-    <Reveal className={`flex flex-col gap-4 ${alignment}`}>
+    <Reveal className={`flex flex-col gap-3.5 ${alignment}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 id={id} className="text-4xl leading-tight text-ink sm:text-5xl">{title}</h2>
-      <span className="hairline" aria-hidden="true" />
+      <h2 id={id} className="text-3xl leading-tight text-ink sm:text-4xl lg:text-5xl">{title}</h2>
+      <span className="hairline w-12" aria-hidden="true" />
       {subtitle && <p className="max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">{subtitle}</p>}
     </Reveal>
   );

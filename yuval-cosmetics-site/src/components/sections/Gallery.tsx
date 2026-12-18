@@ -58,15 +58,17 @@ export function Gallery() {
   }, [activeIndex, close, step]);
 
   const active = activeIndex !== null ? images[activeIndex] : null;
+  if (images.length === 0) return null;
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="py-24 sm:py-32">
+    <section id="gallery" aria-labelledby="gallery-title" className="bg-ivory py-18 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading id="gallery-title" eyebrow="גלריה" title={title} subtitle={subtitle} />
 
-        <ul className="mt-16 columns-1 gap-5 sm:columns-2 lg:columns-3">
+        {/* שתי עמודות במובייל, שלוש בדסקטופ */}
+        <ul className="mt-12 columns-2 gap-3 sm:gap-5 lg:columns-3">
           {images.map((image, index) => (
-            <li key={image.src} className="mb-5 break-inside-avoid">
+            <li key={image.src} className="mb-3 break-inside-avoid sm:mb-5">
               <Reveal delay={(index % 3) * 100}>
                 <button
                   type="button"
@@ -75,7 +77,7 @@ export function Gallery() {
                   }}
                   onClick={() => setActiveIndex(index)}
                   aria-label={`הגדלת תמונה: ${image.caption ?? image.alt}`}
-                  className={`group relative block w-full overflow-hidden rounded-[1.5rem] bg-blush ${ratioClass[image.ratio ?? "portrait"]}`}
+                  className={`group relative block w-full overflow-hidden rounded-[1.25rem] bg-blush ${ratioClass[image.ratio ?? "portrait"]}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- תמונה זמנית מקומית */}
                   <img
@@ -86,7 +88,7 @@ export function Gallery() {
                     loading="lazy"
                     className="size-full object-cover transition-transform duration-[1400ms] ease-soft group-hover:scale-105"
                   />
-                  <span className="absolute inset-x-4 bottom-4 translate-y-2 rounded-full bg-ivory/90 px-4 py-2 text-start text-sm text-ink opacity-0 transition duration-500 ease-soft group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                  <span className="absolute inset-x-3 bottom-3 rounded-full bg-ivory px-3 py-1.5 text-start text-xs text-ink opacity-0 transition duration-500 ease-soft group-hover:opacity-100 group-focus-visible:opacity-100 sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-2 sm:text-sm">
                     {image.caption ?? image.alt}
                   </span>
                 </button>
@@ -101,7 +103,7 @@ export function Gallery() {
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/85 p-5 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/90 p-5"
           onClick={close}
         >
           <div

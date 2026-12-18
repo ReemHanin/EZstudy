@@ -15,12 +15,14 @@
   --color-ink: var(--c-ink);
   --color-ink-soft: var(--c-ink-soft);
 
-  --font-sans: "Heebo Variable", "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-display: "Frank Ruhl Libre", "Times New Roman", serif;
+  /* גופן עברי נקי ומודרני לכל הטקסט והכותרות */
+  --font-sans: "Assistant Variable", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: "Assistant Variable", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-soft: 0 24px 60px -30px rgb(58 47 51 / 0.25);
-  --shadow-card: 0 1px 0 rgb(201 169 110 / 0.25), 0 18px 40px -28px rgb(58 47 51 / 0.35);
+  /* צללים מינימליים בלבד */
+  --shadow-soft: 0 20px 40px -32px rgb(58 47 51 / 0.22);
+  --shadow-card: 0 0 0 1px rgb(201 169 110 / 0.22);
 }
 
 @layer base {
@@ -31,13 +33,13 @@
 
   body {
     @apply bg-cream text-ink antialiased;
-    font-feature-settings: "ss01";
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display font-normal tracking-tight;
+    @apply font-display font-medium tracking-tight;
+    text-wrap: balance;
   }
 
   :focus-visible {
@@ -51,12 +53,18 @@
 }
 
 @layer components {
+  /* שם העסק באנגלית נשאר בגופן הסריף המקורי */
+  .brand-latin {
+    font-family: "Frank Ruhl Libre", "Times New Roman", serif;
+    font-weight: 500;
+  }
+
   .eyebrow {
-    @apply text-xs font-medium tracking-[0.28em] text-gold-deep uppercase;
+    @apply text-xs font-medium tracking-[0.2em] text-gold-deep;
   }
 
   .hairline {
-    @apply h-px w-16 bg-gold/70;
+    @apply block h-px w-14 bg-gold/70;
   }
 }
 
@@ -65,7 +73,7 @@
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 24px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -73,34 +81,14 @@
   }
 }
 
-@keyframes soft-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-@keyframes shimmer {
-  from {
-    background-position: -200% 0;
-  }
-  to {
-    background-position: 200% 0;
-  }
-}
-
 /* חשיפה בגלילה — מופעלת על ידי רכיב Reveal */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 18px, 0);
   transition:
     opacity 900ms var(--ease-soft),
     transform 900ms var(--ease-soft);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 .reveal[data-visible="true"] {
@@ -109,23 +97,19 @@
 }
 
 .hero-enter {
-  animation: fade-up 1100ms var(--ease-soft) both;
+  animation: fade-up 1000ms var(--ease-soft) both;
 }
 
 .hero-enter-delay-1 {
-  animation-delay: 150ms;
+  animation-delay: 120ms;
 }
 
 .hero-enter-delay-2 {
-  animation-delay: 300ms;
+  animation-delay: 240ms;
 }
 
 .hero-enter-delay-3 {
-  animation-delay: 450ms;
-}
-
-.float-slow {
-  animation: soft-float 9s ease-in-out infinite;
+  animation-delay: 360ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -135,8 +119,7 @@
 
   .reveal,
   .reveal[data-visible="true"],
-  .hero-enter,
-  .float-slow {
+  .hero-enter {
     opacity: 1;
     transform: none;
     animation: none;
