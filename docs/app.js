@@ -255,8 +255,9 @@
     $('bigIcon').textContent = desc.icon;
     $('temp').textContent = `${Math.round(c.temperature_2m)}°`;
     $('condition').textContent = desc.text;
-    $('hilo').textContent =
-      `מקסימום ${roundTemp(d.temperature_2m_max[0])} · מינימום ${roundTemp(d.temperature_2m_min[0])}`;
+    const ltr = (n) => `<bdi dir="ltr">${Math.round(n)}°</bdi>`;
+    $('hilo').innerHTML =
+      `מקסימום ${ltr(d.temperature_2m_max[0])} · מינימום ${ltr(d.temperature_2m_min[0])}`;
 
     // תחזית שעתית
     const hourCount = Math.min(24, h.time.length - idx);
@@ -310,10 +311,11 @@
     // פרטים נוספים
     const diff = c.apparent_temperature - c.temperature_2m;
     $('feels').textContent = roundTemp(c.apparent_temperature);
-    $('feelsSub').textContent =
+    const actual = `<bdi dir="ltr">${Math.round(c.temperature_2m)}°</bdi>`;
+    $('feelsSub').innerHTML =
       Math.abs(diff) < 1 ? 'דומה לטמפרטורה בפועל'
-        : diff > 0 ? `חם מהטמפרטורה בפועל (${roundTemp(c.temperature_2m)})`
-          : `קר מהטמפרטורה בפועל (${roundTemp(c.temperature_2m)})`;
+        : diff > 0 ? `חם מהטמפרטורה בפועל (${actual})`
+          : `קר מהטמפרטורה בפועל (${actual})`;
 
     const humidity = Math.round(c.relative_humidity_2m);
     $('humidity').textContent = `${humidity}%`;
