@@ -1,10 +1,8 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site.config";
 
+/** גרסת הדגמה בלבד: חוסם את כל מנועי החיפוש מאינדוקס. */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: `${siteConfig.business.url}/sitemap.xml`,
-    host: siteConfig.business.url,
+    rules: { userAgent: "*", disallow: "/" },
   };
 }

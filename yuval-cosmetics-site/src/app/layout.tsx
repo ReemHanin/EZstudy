@@ -30,7 +30,8 @@ export const metadata: Metadata = {
     description: business.description,
     images: [{ url: seo.ogImage, width: 1200, height: 630, alt: business.name }],
   },
-  robots: { index: true, follow: true },
+  // גרסת הדגמה בלבד — אין אינדוקס במנועי חיפוש
+  robots: { index: false, follow: false, nocache: true },
 };
 
 export const viewport: Viewport = {

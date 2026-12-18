@@ -85,6 +85,10 @@ public/             # תמונות זמניות, favicon
 - **SEO:** metadata מלאה, Open Graph, JSON-LD מסוג `BeautySalon`, `sitemap.xml` ו-`robots.txt`.
 - **ללא שירותים בתשלום:** אין מערכת סליקה, בסיס נתונים או ניהול משתמשים.
 
+## סטטוס פריסה
+
+זו כרגע **גרסת הדגמה (Preview) בלבד**: `robots.txt` חוסם אינדוקס, ו-`noindex` מוגדר ב-metadata. לפני שימוש מסחרי יש להסיר את החסימה, לשחזר `sitemap.ts` ולהגדיר דומיין.
+
 ## פריסה
 
 הפרויקט הוא Next.js סטנדרטי ומתאים לכל ספק שתומך בו (למשל Vercel או Netlify), או לשרת Node.js עם `npm run build && npm run start`.
