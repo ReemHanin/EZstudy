@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/*
+ * ערכות הצבעים מוזרקות מ-src/config/site.config.ts דרך layout.tsx (משתני CSS --c-*).
+ * כאן נמפים אותם לשמות צבע של Tailwind, כך שאפשר להשתמש ב-bg-rose, text-ink וכו'.
+ */
+@theme {
+  --color-cream: var(--c-cream);
+  --color-ivory: var(--c-ivory);
+  --color-blush: var(--c-blush);
+  --color-rose: var(--c-rose);
+  --color-sky: var(--c-sky);
+  --color-gold: var(--c-gold);
+  --color-gold-deep: var(--c-gold-deep);
+  --color-ink: var(--c-ink);
+  --color-ink-soft: var(--c-ink-soft);
+
+  --font-sans: "Heebo Variable", "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: "Frank Ruhl Libre", "Times New Roman", serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 24px 60px -30px rgb(58 47 51 / 0.25);
+  --shadow-card: 0 1px 0 rgb(201 169 110 / 0.25), 0 18px 40px -28px rgb(58 47 51 / 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-gold-deep;
+  }
+
+  ::selection {
+    background: var(--c-blush);
+    color: var(--c-ink);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-medium tracking-[0.28em] text-gold-deep uppercase;
+  }
+
+  .hairline {
+    @apply h-px w-16 bg-gold/70;
+  }
+}
+
+/* ---------- אנימציות עדינות ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* חשיפה בגלילה — מופעלת על ידי רכיב Reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 900ms var(--ease-soft),
+    transform 900ms var(--ease-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-enter {
+  animation: fade-up 1100ms var(--ease-soft) both;
+}
+
+.hero-enter-delay-1 {
+  animation-delay: 150ms;
+}
+
+.hero-enter-delay-2 {
+  animation-delay: 300ms;
+}
+
+.hero-enter-delay-3 {
+  animation-delay: 450ms;
+}
+
+.float-slow {
+  animation: soft-float 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal[data-visible="true"],
+  .hero-enter,
+  .float-slow {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}

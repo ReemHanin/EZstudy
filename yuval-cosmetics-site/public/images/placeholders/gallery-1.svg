@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="תמונה זמנית — לק ג׳ל">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7E4E6"/>
+      <stop offset="1" stop-color="#D9A5AE"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g)"/>
+  <path d="M0 750 Q 400 666 800 750 V1000 H0Z" fill="#FFFDF9" fill-opacity="0.35"/>
+  <circle cx="400" cy="470" r="80" fill="#FFFDF9" fill-opacity="0.55"/>
+  <rect x="250" y="540" width="300" height="46" rx="23" fill="#FFFDF9" fill-opacity="0.8"/>
+  <text x="50%" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#7A6B70">תמונה זמנית · Placeholder</text>
+</svg>
