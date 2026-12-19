@@ -14,7 +14,7 @@ import type { SiteConfig } from "@/types/site";
  *  - תמונות בתיקייה /public/images/placeholders הן זמניות ומסומנות כך במפורש.
  * ============================================================================
  */
-export const siteConfig: SiteConfig = {
+const yuvalCosmeticsConfig: SiteConfig = {
   business: {
     name: "Yuval Cosmetics",
     nameHebrew: "יובל קוסמטיקס",
@@ -180,3 +180,20 @@ export const siteConfig: SiteConfig = {
     ogImage: "/images/placeholders/og-image.svg",
   },
 };
+
+/* ----------------------------------------------------------------------------
+ *  בחירת אתר: ברירת המחדל היא Yuval Cosmetics.
+ *  להרצת אתר הדגמה אחר יש להגדיר NEXT_PUBLIC_SITE_ID (ראו README).
+ * ------------------------------------------------------------------------- */
+import { noaBeautyConfig } from "./sites/noa-beauty.config";
+
+export const sites = {
+  "yuval-cosmetics": yuvalCosmeticsConfig,
+  "noa-beauty": noaBeautyConfig,
+} as const;
+
+export type SiteId = keyof typeof sites;
+
+const selectedSiteId = (process.env.NEXT_PUBLIC_SITE_ID ?? "yuval-cosmetics") as SiteId;
+
+export const siteConfig: SiteConfig = sites[selectedSiteId] ?? yuvalCosmeticsConfig;

@@ -92,3 +92,14 @@ public/             # תמונות זמניות, favicon
 ## פריסה
 
 הפרויקט הוא Next.js סטנדרטי ומתאים לכל ספק שתומך בו (למשל Vercel או Netlify), או לשרת Node.js עם `npm run build && npm run start`.
+
+## אתרי הדגמה (שכפול לעסקים נוספים)
+
+האתר תומך בכמה עסקים מאותה תשתית. בחירת האתר נעשית במשתנה הסביבה `NEXT_PUBLIC_SITE_ID`:
+
+| אתר | פקודת פיתוח | פקודת בנייה |
+| --- | --- | --- |
+| Yuval Cosmetics (ברירת מחדל) | `npm run dev` (פורט 3000) | `npm run build` |
+| NOA BEAUTY (הדגמה, פיקטיבי) | `npm run dev:noa` (פורט 3001) | `npm run build:noa` |
+
+להוספת עסק חדש: יוצרים קובץ בתיקייה `src/config/sites/` לפי התבנית של `noa-beauty.config.ts`, ומוסיפים אותו לאובייקט `sites` ב-`src/config/site.config.ts`. אין צורך לשכפל קומפוננטות.

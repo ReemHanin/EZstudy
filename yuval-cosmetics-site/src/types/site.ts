@@ -4,7 +4,7 @@
  * ולא בתוך הקומפוננטות.
  */
 
-export type ServiceIconId = "nail-polish" | "anatomic" | "nail-extensions" | "facial" | "brows";
+export type ServiceIconId = "nail-polish" | "anatomic" | "nail-extensions" | "facial" | "brows" | "lashes";
 
 export interface SiteColors {
   /** רקע ראשי — שמנת חמים */
@@ -110,6 +110,9 @@ export interface SiteAbout {
 }
 
 export interface SiteConfig {
+  /** סימון עסק פיקטיבי לצורכי הדגמה. אם מוגדר — מוצגת פס הודעה בתחתית המסך. */
+  demo?: { label: string };
+
   business: {
     name: string;
     nameHebrew: string;

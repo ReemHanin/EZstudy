@@ -8,6 +8,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { DemoBanner } from "@/components/layout/DemoBanner";
 import { siteConfig } from "@/config/site.config";
 import { getVisibleSections } from "@/lib/sections";
 
@@ -41,6 +42,7 @@ export default function HomePage() {
 
       <SiteFooter />
       {visible.whatsapp && <WhatsAppFloat />}
+      <DemoBanner />
     </>
   );
 }

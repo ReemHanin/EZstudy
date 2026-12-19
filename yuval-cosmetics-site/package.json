@@ -5,6 +5,8 @@
   "description": "אתר תדמית לעסק קוסמטיקה וטיפוח — Next.js, TypeScript, Tailwind CSS, RTL עברית",
   "scripts": {
     "dev": "next dev",
+    "dev:noa": "NEXT_PUBLIC_SITE_ID=noa-beauty next dev -p 3001",
+    "build:noa": "NEXT_PUBLIC_SITE_ID=noa-beauty next build",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

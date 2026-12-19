@@ -33,6 +33,12 @@ const paths: Record<ServiceIconId, React.ReactNode> = {
       <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" />
     </>
   ),
+  lashes: (
+    <>
+      <path d="M4 9.5c4.5-2.5 11.5-2.5 16 0" />
+      <path d="M6.5 12.5 4.5 16M10 13.5l-1 3.5M14 13.5l1 3.5M17.5 12.5l2 3.5" />
+    </>
+  ),
   brows: (
     <>
       <path d="M3.5 13.5c2.5-3.5 5.5-4.5 8.5-3.2" />
