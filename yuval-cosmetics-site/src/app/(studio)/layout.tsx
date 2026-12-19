@@ -2,7 +2,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /** מעטפת Website Studio — כלי פנימי. מוסתר ממנועי חיפוש (noindex מהשורש). */
+import { notFound } from "next/navigation";
+import { isStudioMode } from "@/lib/mode";
+
 export default function StudioLayout({ children }: { children: ReactNode }) {
+  if (!isStudioMode) notFound();
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <header className="border-b border-highlight/25 bg-surface">
