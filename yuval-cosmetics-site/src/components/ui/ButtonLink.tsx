@@ -13,14 +13,14 @@ interface ButtonLinkProps {
 }
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-ivory hover:bg-gold-deep",
-  secondary: "border border-gold/60 bg-ivory text-ink hover:border-gold-deep",
+  primary: "bg-foreground text-surface hover:bg-highlight-strong",
+  secondary: "border border-highlight/60 bg-surface text-foreground hover:border-highlight-strong",
 };
 
 const base =
   "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 py-3 text-sm font-medium tracking-wide transition duration-500 ease-soft active:scale-[0.98] sm:text-base";
 
-const inactive = "cursor-not-allowed border border-dashed border-gold/60 bg-transparent text-ink-soft";
+const inactive = "cursor-not-allowed border border-dashed border-highlight/60 bg-transparent text-foreground-muted";
 
 /** כפתור קישור אחיד. בלי יעד אמיתי הוא מוצג כלא פעיל (נגיש ל-Screen Reader כ-disabled). */
 export function ButtonLink({

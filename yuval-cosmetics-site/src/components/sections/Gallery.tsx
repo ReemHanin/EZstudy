@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { siteConfig } from "@/config/site.config";
 import type { GalleryImage } from "@/types/site";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
+import type { SiteConfig } from "@/types/site";
 
 const ratioClass: Record<NonNullable<GalleryImage["ratio"]>, string> = {
   portrait: "aspect-[4/5]",
@@ -16,8 +16,8 @@ const ratioClass: Record<NonNullable<GalleryImage["ratio"]>, string> = {
  * גלריית עבודות עם חלון הגדלה (Lightbox) נגיש:
  * מקלדת (חיצים, Esc), לכידת פוקוס בתוך החלון, והחזרת הפוקוס לתמונה שנפתחה.
  */
-export function Gallery() {
-  const { title, subtitle, images } = siteConfig.gallery;
+export function Gallery({ config }: { config: SiteConfig }) {
+  const { title, subtitle, images } = config.gallery;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -61,7 +61,7 @@ export function Gallery() {
   if (images.length === 0) return null;
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="bg-ivory py-18 sm:py-24">
+    <section id="gallery" aria-labelledby="gallery-title" className="bg-surface py-18 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading id="gallery-title" eyebrow="גלריה" title={title} subtitle={subtitle} />
 
@@ -77,7 +77,7 @@ export function Gallery() {
                   }}
                   onClick={() => setActiveIndex(index)}
                   aria-label={`הגדלת תמונה: ${image.caption ?? image.alt}`}
-                  className={`group relative block w-full overflow-hidden rounded-[1.25rem] bg-blush ${ratioClass[image.ratio ?? "portrait"]}`}
+                  className={`group relative block w-full overflow-hidden rounded-[1.25rem] bg-tint ${ratioClass[image.ratio ?? "portrait"]}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- תמונה זמנית מקומית */}
                   <img
@@ -88,7 +88,7 @@ export function Gallery() {
                     loading="lazy"
                     className="size-full object-cover transition-transform duration-[1400ms] ease-soft group-hover:scale-105"
                   />
-                  <span className="absolute inset-x-3 bottom-3 rounded-full bg-ivory px-3 py-1.5 text-start text-xs text-ink opacity-0 transition duration-500 ease-soft group-hover:opacity-100 group-focus-visible:opacity-100 sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-2 sm:text-sm">
+                  <span className="absolute inset-x-3 bottom-3 rounded-full bg-surface px-3 py-1.5 text-start text-xs text-foreground opacity-0 transition duration-500 ease-soft group-hover:opacity-100 group-focus-visible:opacity-100 sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-2 sm:text-sm">
                     {image.caption ?? image.alt}
                   </span>
                 </button>
@@ -103,7 +103,7 @@ export function Gallery() {
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/90 p-5"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-foreground/90 p-5"
           onClick={close}
         >
           <div
@@ -123,25 +123,25 @@ export function Gallery() {
               height={1000}
               className="max-h-[78dvh] w-auto max-w-full rounded-2xl object-contain shadow-soft"
             />
-            <p className="text-sm text-ivory/90">{active.caption}</p>
+            <p className="text-sm text-surface/90">{active.caption}</p>
 
             <div className="flex w-full items-center justify-between gap-4">
               <button
                 type="button"
                 onClick={() => step(1)}
                 aria-label="התמונה הבאה"
-                className="inline-flex size-11 items-center justify-center rounded-full bg-ivory/15 text-ivory transition hover:bg-ivory/30"
+                className="inline-flex size-11 items-center justify-center rounded-full bg-surface/15 text-surface transition hover:bg-surface/30"
               >
                 <span aria-hidden="true">←</span>
               </button>
-              <span className="text-xs tracking-widest text-ivory/70">
+              <span className="text-xs tracking-widest text-surface/70">
                 {(activeIndex ?? 0) + 1} / {images.length}
               </span>
               <button
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="התמונה הקודמת"
-                className="inline-flex size-11 items-center justify-center rounded-full bg-ivory/15 text-ivory transition hover:bg-ivory/30"
+                className="inline-flex size-11 items-center justify-center rounded-full bg-surface/15 text-surface transition hover:bg-surface/30"
               >
                 <span aria-hidden="true">→</span>
               </button>
@@ -150,7 +150,7 @@ export function Gallery() {
             <button
               type="button"
               onClick={close}
-              className="absolute -top-3 -end-3 inline-flex size-10 items-center justify-center rounded-full bg-ivory text-ink shadow-soft transition hover:bg-blush"
+              className="absolute -top-3 -end-3 inline-flex size-10 items-center justify-center rounded-full bg-surface text-foreground shadow-soft transition hover:bg-tint"
               aria-label="סגירת התמונה"
             >
               ✕

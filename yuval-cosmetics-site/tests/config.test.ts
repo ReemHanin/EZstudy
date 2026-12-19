@@ -1,10 +1,6 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { siteConfig } from "@/config/site.config";
 
-const publicDir = path.resolve(__dirname, "../public");
-const hex = /^#[0-9a-f]{6}$/i;
 
 /** בדיקות תקינות לקובץ ההגדרות — מונעות שבירה שקטה בעת עריכה. */
 describe("site configuration", () => {

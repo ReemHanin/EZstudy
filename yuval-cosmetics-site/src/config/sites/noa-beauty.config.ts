@@ -26,15 +26,15 @@ export const noaBeautyConfig: SiteConfig = {
   },
 
   colors: {
-    cream: "#FAF6EE",
-    ivory: "#FFFDF8",
-    blush: "#E4EADD",
-    rose: "#8A9A7B",
-    sky: "#EEF0E6",
-    gold: "#C9A96E",
-    goldDeep: "#6F5A2B",
-    ink: "#34403A",
-    inkSoft: "#56624F",
+    background: "#FAF6EE",
+    surface: "#FFFDF8",
+    tint: "#E4EADD",
+    accent: "#8A9A7B",
+    tintAlt: "#EEF0E6",
+    highlight: "#C9A96E",
+    highlightStrong: "#6F5A2B",
+    foreground: "#34403A",
+    foregroundMuted: "#56624F",
   },
 
   contact: {

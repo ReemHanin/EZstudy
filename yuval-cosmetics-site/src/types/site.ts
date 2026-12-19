@@ -7,24 +7,24 @@
 export type ServiceIconId = "nail-polish" | "anatomic" | "nail-extensions" | "facial" | "brows" | "lashes";
 
 export interface SiteColors {
-  /** רקע ראשי — שמנת חמים */
-  cream: string;
-  /** רקע משני — לבן שבור */
-  ivory: string;
-  /** ורוד פסטל רך */
-  blush: string;
-  /** ורוד פסטל עמוק יותר לכפתורים ומודגשים */
-  rose: string;
-  /** תכלת בהיר */
-  sky: string;
-  /** זהב עדין — הדגשות בלבד */
-  gold: string;
-  /** זהב כהה לטקסט על רקע בהיר (מכוון ליחס ניגודיות AA) */
-  goldDeep: string;
-  /** טקסט ראשי */
-  ink: string;
+  /** רקע ראשי של האתר */
+  background: string;
+  /** משטח בהיר — כרטיסיות ותפריט */
+  surface: string;
+  /** גוון רקע רך ראשון — אזורים מודגשים */
+  tint: string;
+  /** גוון רקע רך שני — אזורים משניים */
+  tintAlt: string;
+  /** צבע הדגשה ראשי (מודגש ומשני) */
+  accent: string;
+  /** צבע זהב/הדגשה עדין — קווים וקטעים דקורטיביים */
+  highlight: string;
+  /** הדגשה כהה לטקסט על רקע בהיר (מכוון ליחס ניגודיות AA) */
+  highlightStrong: string;
+  /** צבע טקסט ראשי וכפתורים כהים */
+  foreground: string;
   /** טקסט משני (מכוון ליחס ניגודיות AA) */
-  inkSoft: string;
+  foregroundMuted: string;
 }
 
 export interface SiteContact {
@@ -121,7 +121,9 @@ export interface SiteConfig {
     heroTitle: string;
     heroSubtitle: string;
     description: string;
-    /** כתובת האתר המלאה, ללא / בסוף — משמש ל-SEO, sitemap ו-canonical */
+    /** נתיב ללוגו תמונה (אופציונלי). ריק = לוגו טקסטואלי. */
+  logo?: string;
+  /** כתובת האתר המלאה, ללא / בסוף — משמש ל-SEO, sitemap ו-canonical */
     url: string;
     locale: "he_IL";
     language: "he";

@@ -31,15 +31,15 @@ const yuvalCosmeticsConfig: SiteConfig = {
   },
 
   colors: {
-    cream: "#FBF6F0",
-    ivory: "#FFFDF9",
-    blush: "#F7E4E6",
-    rose: "#D9A5AE",
-    sky: "#E3EEF5",
-    gold: "#C9A96E",
-    goldDeep: "#7D5F2E",
-    ink: "#3A2F33",
-    inkSoft: "#5E5055",
+    background: "#FBF6F0",
+    surface: "#FFFDF9",
+    tint: "#F7E4E6",
+    accent: "#D9A5AE",
+    tintAlt: "#E3EEF5",
+    highlight: "#C9A96E",
+    highlightStrong: "#7D5F2E",
+    foreground: "#3A2F33",
+    foregroundMuted: "#5E5055",
   },
 
   contact: {

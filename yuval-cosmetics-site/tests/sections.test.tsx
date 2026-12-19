@@ -17,37 +17,37 @@ function withConfig(overrides: Partial<SiteConfig>): SiteConfig {
 
 describe("rendered sections", () => {
   it("hero shows the marketing headline and a disabled booking button without a real link", () => {
-    const html = renderToStaticMarkup(<Hero />);
+    const html = renderToStaticMarkup(<Hero config={siteConfig} />);
     expect(html).toContain(siteConfig.business.heroTitle);
     expect(html).toContain("disabled");
     expect(html).not.toContain("<a href=\"https://calmark");
   });
 
   it("services renders a card for each configured service", () => {
-    const html = renderToStaticMarkup(<Services />);
+    const html = renderToStaticMarkup(<Services config={siteConfig} />);
     for (const service of siteConfig.services) {
       expect(html).toContain(service.title);
     }
   });
 
   it("services shows no booking links without a real booking URL", () => {
-    const html = renderToStaticMarkup(<Services />);
+    const html = renderToStaticMarkup(<Services config={siteConfig} />);
     expect(html).not.toContain("קביעת תור</a>");
     expect(html).not.toContain("calmark");
   });
 
   it("pricing marks entries without a price as coming soon, never as a price", () => {
-    const html = renderToStaticMarkup(<Pricing />);
+    const html = renderToStaticMarkup(<Pricing config={siteConfig} />);
     expect(html).toContain("ייעודכן בקרוב");
     expect(html).not.toMatch(/₪\d/);
   });
 
   it("testimonials renders nothing when there are no real testimonials", () => {
-    expect(renderToStaticMarkup(<Testimonials />)).toBe("");
+    expect(renderToStaticMarkup(<Testimonials config={siteConfig} />)).toBe("");
   });
 
   it("contact does not render a phone link while the phone number is empty", () => {
-    const html = renderToStaticMarkup(<Contact />);
+    const html = renderToStaticMarkup(<Contact config={siteConfig} />);
     expect(html).not.toContain("tel:");
     expect(html).toContain(siteConfig.contact.city);
   });

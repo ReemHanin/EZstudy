@@ -1,9 +1,9 @@
-import { siteConfig } from "@/config/site.config";
 import { getWhatsAppHref } from "@/lib/links";
+import type { SiteConfig } from "@/types/site";
 
 /** כפתור וואטסאפ צף. מוצג רק כשהוגדר מספר אמיתי; אחרת אינו מוצג כלל. */
-export function WhatsAppFloat() {
-  const target = getWhatsAppHref(siteConfig);
+export function WhatsAppFloat({ config }: { config: SiteConfig }) {
+  const target = getWhatsAppHref(config);
   if (!target) return null;
 
   return (

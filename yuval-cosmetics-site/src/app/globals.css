@@ -2,18 +2,18 @@
 
 /*
  * ערכות הצבעים מוזרקות מ-src/config/site.config.ts דרך layout.tsx (משתני CSS --c-*).
- * כאן נמפים אותם לשמות צבע של Tailwind, כך שאפשר להשתמש ב-bg-rose, text-ink וכו'.
+ * כאן נמפים אותם לשמות צבע של Tailwind, כך שאפשר להשתמש ב-bg-accent, text-foreground וכו'.
  */
 @theme {
-  --color-cream: var(--c-cream);
-  --color-ivory: var(--c-ivory);
-  --color-blush: var(--c-blush);
-  --color-rose: var(--c-rose);
-  --color-sky: var(--c-sky);
-  --color-gold: var(--c-gold);
-  --color-gold-deep: var(--c-gold-deep);
-  --color-ink: var(--c-ink);
-  --color-ink-soft: var(--c-ink-soft);
+  --color-background: var(--c-background);
+  --color-surface: var(--c-surface);
+  --color-tint: var(--c-tint);
+  --color-tint-alt: var(--c-tint-alt);
+  --color-accent: var(--c-accent);
+  --color-highlight: var(--c-highlight);
+  --color-highlight-strong: var(--c-highlight-strong);
+  --color-foreground: var(--c-foreground);
+  --color-foreground-muted: var(--c-foreground-muted);
 
   /* גופן עברי נקי ומודרני לכל הטקסט והכותרות */
   --font-sans: "Assistant Variable", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -32,7 +32,7 @@
   }
 
   body {
-    @apply bg-cream text-ink antialiased;
+    @apply bg-background text-foreground antialiased;
   }
 
   h1,
@@ -43,12 +43,12 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-gold-deep;
+    @apply outline-2 outline-offset-4 outline-highlight-strong;
   }
 
   ::selection {
-    background: var(--c-blush);
-    color: var(--c-ink);
+    background: var(--c-tint);
+    color: var(--c-foreground);
   }
 }
 
@@ -60,11 +60,11 @@
   }
 
   .eyebrow {
-    @apply text-xs font-medium tracking-[0.2em] text-gold-deep;
+    @apply text-xs font-medium tracking-[0.2em] text-highlight-strong;
   }
 
   .hairline {
-    @apply block h-px w-14 bg-gold/70;
+    @apply block h-px w-14 bg-highlight/70;
   }
 }
 
